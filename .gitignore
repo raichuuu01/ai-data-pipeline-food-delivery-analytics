@@ -20,3 +20,4 @@ zomato_vector_db/
 zomato_hybrid_db/
 *.sqlite3
 .vscode/
+img.png
