@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: change_tracking
+    database: ZOMATO
+    schema: RAW
+
+    tables:
+      - name: change_queue
+        identifier: CHANGE_QUEUE

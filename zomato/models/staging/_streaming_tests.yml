@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_stream_orders
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+
+      - name: order_timestamp
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        data_tests:
+          - not_null
+
+  - name: stg_stream_order_items
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stream_orders')
+                field: order_id
+
+      - name: f_id
+        data_tests:
+          - not_null
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+  - name: stg_stream_reviews
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: review_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stream_orders')
+                field: order_id
+
+      - name: rating
+        data_tests:
+          - not_null

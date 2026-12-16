@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: streaming
+    database: ZOMATO
+    schema: RAW
+
+    tables:
+      - name: stream_orders
+        identifier: STREAM_ORDERS
+
+      - name: stream_order_items
+        identifier: STREAM_ORDER_ITEMS
+
+      - name: stream_reviews
+        identifier: STREAM_REVIEWS

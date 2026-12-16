@@ -23,3 +23,8 @@ zomato_hybrid_db/
 img.png
 img.png
 /image.png
+
+streaming/keys/
+*.p8
+*.pem
+.env

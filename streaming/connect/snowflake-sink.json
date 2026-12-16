@@ -1,0 +1,27 @@
+{
+  "name": "zomato_snowflake_sink",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "tasks.max": "3",
+    "topics": "zomato_orders,zomato_order_items,zomato_reviews",
+    "snowflake.topic2table.map": "zomato_orders:STREAM_ORDERS,zomato_order_items:STREAM_ORDER_ITEMS,zomato_reviews:STREAM_REVIEWS",
+    "snowflake.url.name": "${file:/run/secrets/snowflake/snowflake.properties:snowflake_url}",
+    "snowflake.user.name": "ZOMATO_KAFKA_USER",
+    "snowflake.private.key": "${file:/run/secrets/snowflake/snowflake.properties:private_key}",
+    "snowflake.private.key.passphrase": "${file:/run/secrets/snowflake/snowflake.properties:private_key_passphrase}",
+    "snowflake.database.name": "ZOMATO",
+    "snowflake.schema.name": "RAW",
+    "snowflake.role.name": "STREAMING_ROLE",
+    "snowflake.ingestion.method": "SNOWPIPE_STREAMING",
+    "snowflake.enable.schematization": "false",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "buffer.count.records": "1000",
+    "buffer.flush.time": "10",
+    "buffer.size.bytes": "5000000",
+    "errors.tolerance": "none",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "false"
+  }
+}
